@@ -5,6 +5,7 @@ from OpenGL.GLU import *
 from commons import logger
 
 class vec2:
+    # use like vec2(x,y) or vec2((x,y))
     def __init__(self, x, y = None):
         if y is None:
             self.x, self.y = x[0], x[1]
@@ -19,7 +20,7 @@ class vec2:
             yield val
 
 class vec3:
-    # use like vec2(x,y) or vec2((x,y))
+    # use like vec3(x,y,z) or vec2((x,y,z))
     def __init__(self, x, y = None, z = None):
         if y is None and z is None:
             self.x, self.y, self.z = x
@@ -30,6 +31,7 @@ class vec3:
         for val in [self.x, self.y, self.z]:
             yield val
 
+# helper function to infer vector types
 def v(x, y = None, z = None):
     if type(x) == vec2 or type(x) == vec3:
         return x
@@ -38,8 +40,7 @@ def v(x, y = None, z = None):
             return vec2(x)
         elif len(x) == 3:
             return vec3(x)
-        logger.error("could not infer vector type")
-        return None
+        raise TypeError("vector type not supported")
     elif z is None:
         return vec2(x, y)
     else:

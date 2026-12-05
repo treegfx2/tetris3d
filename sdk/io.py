@@ -24,8 +24,6 @@ class logger:
         with open(self.path, "a") as f:
             f.write(f"[FATAL] {msg}\n")
 
-        exit(0)
-
     def info(self, msg: str):
         print(f"[INFO] {msg}")
         with open(self.path, "a") as f:

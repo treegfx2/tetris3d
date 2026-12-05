@@ -41,7 +41,7 @@ class texture_manager:
             return True
 
         except Exception as e:
-            logger.fatal(f"texture_manager: couldn't load texture {path}: "+ str(e))
+            logger.warn(f"texture_manager: couldn't load texture {path}: "+ str(e))
             return False
 
     def get(self, key):
